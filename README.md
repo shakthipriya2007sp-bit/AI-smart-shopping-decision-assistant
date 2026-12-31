@@ -48,4 +48,4 @@ smart-shopping-assistant/
 2. Users enter a budget limit and rate priorities like affordability, quality, and features.
 3. The scoring engine normalizes product attributes and calculates a weighted score.
 4. Top matches are ranked and shown with clear reasons why each fits best.
-5.
+
