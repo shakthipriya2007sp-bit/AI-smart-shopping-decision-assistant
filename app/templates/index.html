@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Home — SmartCart AI Decision Assistant{% endblock %}
+
+{% block content %}
+  <!-- Main Content -->
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl pb-28 flex flex-col gap-gutter-xl">
+
+    <!-- Hero & Search Bar -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+        <div class="max-w-2xl flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            Choose what fits your budget, not the hype
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Compare smartphones, laptops, headphones, electronics, home appliances, fashion, and accessories with transparent scores and plain-language reasons.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant">
+          {{ icon('info', 16) }}
+          <span class="font-label text-label-md" data-design-text-token="label-md">Sample data, not live prices</span>
+        </div>
+      </div>
+
+      <!-- Search, Category, Brand & Sort Row -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="md:col-span-6 flex flex-col gap-gutter-xs relative">
+          <label for="search-input" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Search products</label>
+          <div class="relative flex items-center">
+            <span class="absolute left-3 text-light-on-surface-variant pointer-events-none inline-flex">{{ icon('search', 18) }}</span>
+            <input id="search-input" type="search" autocomplete="off" maxlength="100" placeholder="Search by name, brand, or description (e.g. Nova, 25k)..." class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <ul id="search-suggestions" role="listbox" aria-label="Search suggestions" hidden class="sc-suggestions-list rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg divide-y divide-light-outline-variant"></ul>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+          <label for="category-select" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Category</label>
+          <select id="category-select" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <option value="all">All categories</option>
+            {% for cat in categories %}
+            <option value="{{ cat }}">{{ category_labels[cat] }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+          <label for="brand-select" class="font-label text-label-md text-light-on-surface">Brand</label>
+          <select id="brand-select" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <option value="">All brands</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <label for="min-price-input" class="font-label text-label-md text-light-on-surface">Min price (₹)</label>
+          <input id="min-price-input" type="number" min="0" step="500" placeholder="0 (any)" class="w-full min-h-[42px] px-gutter-md py-2 rounded-md bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <label for="sort-select" class="font-label text-label-md text-light-on-surface">Sort by</label>
+          <select id="sort-select" class="w-full min-h-[42px] px-gutter-md py-2 rounded-md bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <option value="default">Smart order (Default)</option>
+            <option value="price_asc">Price: Low to high</option>
+            <option value="price_desc">Price: High to low</option>
+            <option value="name_asc">Product name: A–Z</option>
+            <option value="rating_desc">Rating: High to low</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-4 flex items-end gap-gutter-xs">
+          <button id="reset-filters-btn" type="button" class="flex-1 min-h-[42px] px-gutter-md py-2 rounded-md bg-light-surface-container text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change">
+            Reset filters
+          </button>
+          <a href="{{ url_for('main.manage_products_page') }}" class="flex-1 min-h-[42px] inline-flex items-center justify-center gap-1 px-gutter-md py-2 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change">
+            {{ icon('add', 16) }}
+            <span>Add product</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Smart Query Recommendation Banner -->
+      <div id="query-recommend-banner" hidden role="region" aria-label="Smart query recommendation" class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-primary/30 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="text-light-primary shrink-0 mt-0.5 inline-flex">{{ icon('auto_awesome', 20) }}</span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-light-primary">Smart AI match</span>
+            <p id="query-recommend-text" class="font-body text-body-md text-light-on-surface"></p>
+          </div>
+        </div>
+        <button id="query-recommend-view-btn" type="button" hidden class="px-gutter-md py-1.5 min-h-[38px] rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">
+          Inspect best value
+        </button>
+      </div>
+    </section>
+
+    <!-- Decision Controls: Budget, Features, Priority Weights -->
+    <section aria-label="Decision filters and priorities" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+
+      <!-- Left: Budget & Feature Preferences -->
+      <div class="lg:col-span-7 p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <label for="budget-input" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Maximum budget (₹)</label>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="budget-display" class="font-headline text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">₹30,000</span>
+              <button id="clear-budget-btn" type="button" class="px-gutter-sm py-1 rounded-md bg-light-surface-container text-light-on-surface-variant font-label text-label-sm hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change">No budget</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+            <div class="sm:col-span-5">
+              <input id="budget-input" type="number" step="500" value="30000" placeholder="Optional (no limit)" aria-describedby="budget-error" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+            <div class="sm:col-span-7 flex flex-col gap-1">
+              <input id="budget-slider" type="range" min="2000" max="120000" step="1000" value="30000" aria-label="Maximum budget slider" class="w-full accent-light-primary cursor-pointer">
+              <div class="flex justify-between font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                <span>₹2,000</span>
+                <span>₹1,20,000</span>
+              </div>
+            </div>
+          </div>
+          <p id="budget-error" role="alert" hidden class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-error">
+            {{ icon('error', 18) }}
+            <span id="budget-error-text">Enter a budget greater than zero.</span>
+          </p>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Preferred features</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Updates with category</span>
+          </div>
+          <div id="preference-list" class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Preferred features">
+            <!-- Populated dynamically by ui.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Priority Weights -->
+      <div class="lg:col-span-5 p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">What matters most to you?</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Adjust each priority from 1 (low) to 5 (high).</p>
+        </div>
+
+        <div id="weight-controls" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between items-center">
+              <label for="weight-affordability" class="font-label text-label-md text-light-on-surface">Price affordability</label>
+              <span id="weight-affordability-val" class="font-mono text-mono-md text-light-primary tabular-nums">3 / 5</span>
+            </div>
+            <input id="weight-affordability" type="range" min="1" max="5" value="3" class="w-full accent-light-primary cursor-pointer">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between items-center">
+              <label for="weight-rating" class="font-label text-label-md text-light-on-surface">Customer rating</label>
+              <span id="weight-rating-val" class="font-mono text-mono-md text-light-primary tabular-nums">3 / 5</span>
+            </div>
+            <input id="weight-rating" type="range" min="1" max="5" value="3" class="w-full accent-light-primary cursor-pointer">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between items-center">
+              <label for="weight-features" class="font-label text-label-md text-light-on-surface">Overall features</label>
+              <span id="weight-features-val" class="font-mono text-mono-md text-light-primary tabular-nums">3 / 5</span>
+            </div>
+            <input id="weight-features" type="range" min="1" max="5" value="3" class="w-full accent-light-primary cursor-pointer">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex justify-between items-center">
+              <label for="weight-preference" class="font-label text-label-md text-light-on-surface">Selected preferences</label>
+              <span id="weight-preference-val" class="font-mono text-mono-md text-light-primary tabular-nums">3 / 5</span>
+            </div>
+            <input id="weight-preference" type="range" min="1" max="5" value="3" class="w-full accent-light-primary cursor-pointer">
+          </div>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap gap-gutter-sm">
+          <a href="{{ url_for('main.recommendation_page') }}" id="get-recommendation-btn" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            {{ icon('auto_awesome', 18) }}
+            <span data-design-text-token="label-lg">Get recommendation</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Status Message & Product Grid -->
+    <section class="flex flex-col gap-gutter-md" aria-label="Matching products">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Matching products</h2>
+        <div id="status-message" role="status" class="font-body text-body-md text-light-on-surface-variant">
+          Loading products...
+        </div>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <!-- Product cards rendered dynamically from /api/products by ui.js -->
+      </div>
+    </section>
+
+    <!-- How It Works Strip -->
+    <section aria-label="How SmartCart AI works" class="p-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+      <h2 class="font-headline text-title-lg text-light-on-surface mb-gutter-md" data-design-text-token="title-lg">How it works</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <div class="flex items-start gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-md bg-light-secondary-container text-light-on-secondary-container">
+            {{ icon('tune', 20) }}
+          </span>
+          <div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Set budget &amp; priorities</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Enter your max spend in ₹ and pick the features you actually use.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-md bg-light-secondary-container text-light-on-secondary-container">
+            {{ icon('compare_arrows', 20) }}
+          </span>
+          <div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Compare up to 4</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Add products from the same category to inspect specs, pros, and price gaps.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-md bg-light-secondary-container text-light-on-secondary-container">
+            {{ icon('verified', 20) }}
+          </span>
+          <div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Understand the winner</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">See a transparent 0–100 score breakdown and plain-English reasons.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Persistent Compare Tray -->
+  <aside id="compare-tray" aria-label="Compare tray" class="fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest border-t border-light-outline-variant shadow-lg">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums" id="tray-count">0</span>
+        <span class="font-label text-label-lg text-light-on-surface" id="tray-summary">Select 2 to 4 products to compare</span>
+        <div id="tray-chips" class="flex flex-wrap items-center gap-gutter-xs"></div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <p id="tray-warning" role="alert" hidden class="font-body text-label-md text-light-error mr-gutter-sm"></p>
+        <a href="{{ url_for('main.compare_page') }}" id="tray-compare-btn" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[40px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Compare selected</span>
+          {{ icon('arrow_forward', 18) }}
+        </a>
+      </div>
+    </div>
+  </aside>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Chat — SmartCart AI Decision Assistant{% endblock %}
+
+{% block content %}
+  <main class="flex-1 max-w-[900px] w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <section class="flex flex-wrap items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-display-lg-mobile sm:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+          Shopping decision chat
+        </h1>
+        <p id="status-message" role="status" class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+          Ask about budgets, value for money, or feature trade-offs.
+        </p>
+      </div>
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant">
+        {{ icon('info', 16) }}
+        <span class="font-label text-label-md" data-design-text-token="label-md">Sample data, not live prices</span>
+      </div>
+    </section>
+
+    <!-- Suggested Question Chips -->
+    <section id="chat-suggestions" aria-label="Suggested questions" class="flex flex-wrap gap-gutter-sm">
+      <button type="button" class="suggestion-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+        Best phone under 25k?
+      </button>
+      <button type="button" class="suggestion-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+        Which one gives better value?
+      </button>
+      <button type="button" class="suggestion-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+        Is the costly one worth it?
+      </button>
+      <button type="button" class="suggestion-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+        Which laptop has more features?
+      </button>
+    </section>
+
+    <!-- Chat Log -->
+    <section aria-label="Conversation" class="flex-1 p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md min-h-[380px]">
+      <div id="chat-log" class="flex flex-col gap-gutter-md">
+        <!-- Assistant greeting -->
+        <div class="flex flex-col items-start gap-1 max-w-[85%]">
+          <span class="font-label text-label-sm text-light-on-surface-variant">SmartCart Assistant</span>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">
+            Hi! Tell me your category and budget (like "Best phone under 25k"), or tap a question above.
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="typing-indicator" hidden class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+        {{ icon('more_horiz', 16) }}
+        <span>Assistant is checking products...</span>
+      </div>
+    </section>
+
+    <!-- Chat Input Form -->
+    <form id="chat-form" class="flex flex-col sm:flex-row gap-gutter-sm">
+      <label for="chat-input" class="sr-only">Ask a shopping question</label>
+      <input id="chat-input" type="text" maxlength="500" placeholder="Ask e.g. Best phone under 30,000 or Which gives better value?" class="flex-1 min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+      <button id="chat-send" type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Send</span>
+        {{ icon('send', 18) }}
+      </button>
+    </form>
+
+  </main>
+{% endblock %}
