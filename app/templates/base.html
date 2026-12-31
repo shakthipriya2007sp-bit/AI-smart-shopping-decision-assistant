@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SmartCart AI Decision Assistant{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#5C1900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF'
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px'
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px'
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace']
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }]
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms'
+      }
+    }
+  }
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col" data-page="{{ active_page }}">
+
+  <!-- Shared App Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+      <a href="{{ url_for('main.index_page') }}" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md py-1 shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">balance</span>
+        </span>
+        <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">SmartCart AI</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-1">
+        {% set nav_items = [
+          ('home', 'main.index_page', 'home', 'Home'),
+          ('dashboard', 'main.dashboard_page', 'dashboard', 'Dashboard'),
+          ('compare', 'main.compare_page', 'compare_arrows', 'Compare'),
+          ('recommendation', 'main.recommendation_page', 'recommend', 'Recommend'),
+          ('wishlist', 'main.wishlist_page', 'favorite', 'Wishlist'),
+          ('manage', 'main.manage_products_page', 'add_box', 'Manage'),
+          ('chat', 'main.chat_page', 'chat', 'Chat'),
+          ('history', 'main.history_page', 'history', 'History')
+        ] %}
+        {% for key, endpoint, icon, label in nav_items %}
+        <a href="{{ url_for(endpoint) }}"
+           {% if active_page == key %}aria-current="page"{% endif %}
+           class="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[38px] rounded-md font-label text-label-md transition-colors duration-state-change {% if active_page == key %}bg-light-secondary-container text-light-on-secondary-container{% else %}text-light-on-surface-variant hover:bg-light-surface-container{% endif %}">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">{{ icon }}</span>
+          <span>{{ label }}</span>
+          {% if key == 'wishlist' %}
+          <span id="nav-wishlist-count" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-light-primary text-light-on-primary text-[11px] font-semibold tabular-nums {% if not wishlist_count %}hidden{% endif %}">{{ wishlist_count or 0 }}</span>
+          {% endif %}
+        </a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  {% block content %}{% endblock %}
+
+  <!-- Shared Accessible Product Details Modal (FR-05 + Part 3) -->
+  <div id="product-modal" hidden role="dialog" aria-modal="true" aria-labelledby="product-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-black/40">
+    <div class="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span id="product-modal-brand" class="font-label text-label-md text-light-on-surface-variant"></span>
+            <span id="product-modal-origin" class="px-gutter-xs py-0.5 rounded-full font-label text-label-sm"></span>
+          </div>
+          <h2 id="product-modal-title" class="font-headline text-headline-md text-light-on-surface"></h2>
+          <p id="product-modal-meta" class="font-label text-label-md text-light-on-surface-variant tabular-nums"></p>
+        </div>
+        <button id="product-modal-close" type="button" aria-label="Close product details" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="product-modal-notice" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant w-fit font-label text-label-sm">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">info</span>
+        <span id="product-modal-notice-text">Sample data, not live prices</span>
+      </div>
+      <div id="product-modal-body" class="flex flex-col gap-gutter-md"></div>
+    </div>
+  </div>
+
+  <script id="smartcart-config" type="application/json">
+    {{ {"categories": categories, "categoryLabels": category_labels, "categoryFeatures": category_features, "sampleNotice": sample_notice, "initialWishlistCount": wishlist_count or 0} | tojson }}
+  </script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

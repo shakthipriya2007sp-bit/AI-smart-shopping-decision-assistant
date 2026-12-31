@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Wishlist — SmartCart AI Decision Assistant{% endblock %}
+
+{% block content %}
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <section class="flex flex-wrap items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-display-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">
+          Your wishlist
+        </h1>
+        <p id="status-message" role="status" class="font-body text-body-md text-light-on-surface-variant">
+          Loading saved products...
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <a href="{{ url_for('main.index_page') }}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[40px] rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+          <span>Browse products</span>
+        </a>
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+          <span class="font-label text-label-md">Sample data, not live prices</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Saved wishlist products">
+      <div id="wishlist-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+        <!-- Populated dynamically from GET /api/wishlist by ui.js -->
+      </div>
+    </section>
+
+  </main>
+{% endblock %}

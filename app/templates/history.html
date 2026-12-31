@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}History — SmartCart AI Decision Assistant{% endblock %}
+
+{% block content %}
+  <main class="flex-1 max-w-[1000px] w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <section class="flex flex-wrap items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-display-lg-mobile sm:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+          Shopping history
+        </h1>
+        <p id="status-message" role="status" class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+          Loading saved history...
+        </p>
+      </div>
+
+      <button id="clear-history" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-error-container text-light-on-error-container border border-light-error font-label text-label-lg hover:bg-light-error hover:text-light-on-error transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+        <span data-design-text-token="label-lg">Clear history</span>
+      </button>
+    </section>
+
+    <!-- In-page confirmation banner (no window.confirm) -->
+    <div id="clear-confirm" hidden role="alertdialog" aria-label="Confirm clearing history" class="p-gutter-md rounded-lg bg-light-error-container/50 border border-light-error flex flex-wrap items-center justify-between gap-gutter-md">
+      <p class="font-body text-body-md text-light-on-error-container">
+        Clear all saved comparisons and recommendations? This cannot be undone.
+      </p>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="confirm-yes" type="button" class="px-gutter-md py-gutter-xs min-h-[40px] rounded-md bg-light-error text-light-on-error font-label text-label-lg">Yes, clear all</button>
+        <button id="confirm-no" type="button" class="px-gutter-md py-gutter-xs min-h-[40px] rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">Cancel</button>
+      </div>
+    </div>
+
+    <!-- History List -->
+    <section aria-label="Saved history entries">
+      <div id="history-list" class="flex flex-col gap-gutter-md">
+        <!-- Populated dynamically from GET /api/history by ui.js -->
+      </div>
+    </section>
+
+  </main>
+{% endblock %}

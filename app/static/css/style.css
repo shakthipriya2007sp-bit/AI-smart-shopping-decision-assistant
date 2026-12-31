@@ -1,0 +1,148 @@
+/* SmartCart AI — Companion stylesheet preserving Stitch Design System tokens */
+
+:root {
+  --sc-primary: #0037B0;
+  --sc-primary-container: #1D4ED8;
+  --sc-secondary-container: #DCE1FF;
+  --sc-success: #15803D;
+  --sc-success-container: #DCFCE7;
+  --sc-warning: #B45309;
+  --sc-warning-container: #FEF3C7;
+  --sc-error: #BA1A1A;
+  --sc-error-container: #FFDAD6;
+  --sc-surface: #FAF8FF;
+  --sc-card: #FFFFFF;
+  --sc-outline: #C4C5D7;
+  --sc-text: #1A1B23;
+  --sc-muted: #434655;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--sc-surface);
+  color: var(--sc-text);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth focus visibility for keyboard accessibility (NFR-07) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--sc-primary);
+  outline-offset: 2px;
+}
+
+/* Ensure comparison tables scroll inside their container on 360px screens (NFR-08) */
+#compare-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Wrap long chat text and URLs cleanly on narrow viewports */
+#chat-log p {
+  overflow-wrap: anywhere;
+}
+
+/* Smooth focus for textareas too */
+textarea:focus-visible {
+  outline: 2px solid var(--sc-primary);
+  outline-offset: 2px;
+}
+
+/* Product card optional image frame */
+.sc-product-thumb {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  background-color: #F3F2FE;
+  border: 1px solid #E0E1F4;
+}
+
+/* Search suggestion dropdown */
+.sc-suggestions-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 45;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+/* Toast notifications */
+#toast-container {
+  position: fixed;
+  bottom: 84px;
+  right: 16px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.sc-toast {
+  pointer-events: auto;
+  animation: scToastIn 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes scToastIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtle line clamp for card descriptions */
+.sc-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Sticky first column inside compare table on wide scroll */
+#compare-table th[scope="row"] {
+  position: sticky;
+  left: 0;
+  background-color: #FAF8FF;
+  z-index: 1;
+}
+
+/* Subtle spinner for loading states */
+.sc-loading-pulse {
+  animation: scPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes scPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

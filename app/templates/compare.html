@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Compare — SmartCart AI Decision Assistant{% endblock %}
+
+{% block content %}
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <section class="flex flex-wrap items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-display-lg-mobile sm:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+          Side-by-side comparison
+        </h1>
+        <p id="status-message" role="status" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Loading comparison...
+        </p>
+      </div>
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Sample data, not live prices</span>
+      </div>
+    </section>
+
+    <!-- Quick Category Compare Picker -->
+    <section id="compare-quick-pick" aria-label="Quick compare by category" class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+      <span class="font-label text-label-md text-light-on-surface">Quick compare top 4 in:</span>
+      <div class="flex flex-wrap gap-gutter-xs">
+        {% for cat in categories %}
+        <button type="button" data-quick-category="{{ cat }}" class="quick-compare-btn px-gutter-sm py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary hover:bg-light-secondary-container hover:text-light-on-secondary-container transition-colors duration-state-change">
+          {{ category_labels[cat] }}
+        </button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section aria-label="Product comparison table" class="w-full overflow-x-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest">
+      <div id="compare-table" data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+        <!-- Populated dynamically from POST /api/compare by ui.js -->
+      </div>
+    </section>
+
+    <!-- Price Comparison Chart -->
+    <section aria-label="Price comparison chart" class="p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <h2 id="price-chart-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Price chart</h2>
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sample data, not live prices</span>
+      </div>
+
+      <div id="price-chart" class="flex flex-col gap-gutter-md">
+        <!-- Populated dynamically by ui.js -->
+      </div>
+    </section>
+
+  </main>
+{% endblock %}

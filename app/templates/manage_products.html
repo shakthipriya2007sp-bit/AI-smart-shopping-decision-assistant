@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Manage Products — SmartCart AI Decision Assistant{% endblock %}
+
+{% block content %}
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <section class="flex flex-wrap items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-display-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">
+          Manage custom products
+        </h1>
+        <p id="status-message" role="status" class="font-body text-body-md text-light-on-surface-variant">
+          Add, edit, or delete your own products. Built-in sample products are protected and cannot be deleted.
+        </p>
+      </div>
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+        <span class="font-label text-label-md">User-added items marked Custom</span>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Add / Edit Product Form -->
+      <section aria-label="Add or edit product form" class="lg:col-span-5 p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="product-form-title" class="font-headline text-headline-md text-light-on-surface">Add product</h2>
+          <button id="cancel-edit-btn" type="button" hidden class="px-gutter-sm py-1 rounded-md border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container">
+            Cancel edit
+          </button>
+        </div>
+
+        <form id="custom-product-form" class="flex flex-col gap-gutter-sm" novalidate>
+          <input type="hidden" id="prod-edit-id" value="">
+
+          <div class="flex flex-col gap-1">
+            <label for="prod-name" class="font-label text-label-md text-light-on-surface">Product name *</label>
+            <input id="prod-name" type="text" required maxlength="120" placeholder="e.g. PixelNova 9 Pro" class="w-full min-h-[42px] px-gutter-md py-2 rounded-md border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <label for="prod-category" class="font-label text-label-md text-light-on-surface">Category *</label>
+              <select id="prod-category" required class="w-full min-h-[42px] px-gutter-md py-2 rounded-md border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                {% for cat in categories %}
+                <option value="{{ cat }}">{{ category_labels[cat] }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="prod-brand" class="font-label text-label-md text-light-on-surface">Brand *</label>
+              <input id="prod-brand" type="text" required maxlength="80" placeholder="e.g. PixelNova" class="w-full min-h-[42px] px-gutter-md py-2 rounded-md border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <label for="prod-price" class="font-label text-label-md text-light-on-surface">Price (₹) *</label>
+              <input id="prod-price" type="number" min="1" step="1" required placeholder="e.g. 24999" class="w-full min-h-[42px] px-gutter-md py-2 rounded-md border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="prod-rating" class="font-label text-label-md text-light-on-surface">Rating (0–5)</label>
+              <input id="prod-rating" type="number" min="0" max="5" step="0.1" value="4.0" class="w-full min-h-[42px] px-gutter-md py-2 rounded-md border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="prod-description" class="font-label text-label-md text-light-on-surface">Description</label>
+            <textarea id="prod-description" rows="3" maxlength="600" placeholder="Short summary of what makes this product stand out..." class="w-full px-gutter-md py-2 rounded-md border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"></textarea>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="prod-image-url" class="font-label text-label-md text-light-on-surface">Image URL (optional, https://)</label>
+            <input id="prod-image-url" type="url" maxlength="500" placeholder="https://example.com/product.jpg" class="w-full min-h-[42px] px-gutter-md py-2 rounded-md border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="prod-link" class="font-label text-label-md text-light-on-surface">Product link (optional, https://)</label>
+            <input id="prod-link" type="url" maxlength="500" placeholder="https://example.com/product-page" class="w-full min-h-[42px] px-gutter-md py-2 rounded-md border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </div>
+
+          <div class="flex flex-col gap-1 pt-1">
+            <span class="font-label text-label-md text-light-on-surface">Matching features (for scoring)</span>
+            <div id="prod-features-list" class="flex flex-wrap gap-1.5" role="group" aria-label="Product features"></div>
+          </div>
+
+          <p id="prod-form-error" role="alert" hidden class="p-gutter-sm rounded-md bg-light-error-container text-light-on-error-container font-body text-body-md"></p>
+
+          <button id="prod-submit-btn" type="submit" class="mt-2 w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+            <span id="prod-submit-label">Add product</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Custom Products List -->
+      <section aria-label="Your custom products" class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Your added products</h2>
+          <span id="custom-count-badge" class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">0 custom</span>
+        </div>
+
+        <div id="delete-confirm-banner" hidden role="alertdialog" aria-label="Confirm product deletion" class="p-gutter-md rounded-lg bg-light-error-container/60 border border-light-error flex flex-wrap items-center justify-between gap-gutter-md">
+          <p id="delete-confirm-text" class="font-body text-body-md text-light-on-error-container"></p>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="delete-confirm-yes" type="button" class="px-gutter-md py-1.5 min-h-[38px] rounded-md bg-light-error text-light-on-error font-label text-label-md">Delete</button>
+            <button id="delete-confirm-no" type="button" class="px-gutter-md py-1.5 min-h-[38px] rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Cancel</button>
+          </div>
+        </div>
+
+        <div id="custom-products-list" class="flex flex-col gap-gutter-md"></div>
+
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0 mt-0.5" aria-hidden="true">lock</span>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            The 44 built-in demonstration products are marked <strong class="text-light-on-surface">Sample</strong> and are protected from editing or deletion.
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+{% endblock %}
